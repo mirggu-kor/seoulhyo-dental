@@ -3,7 +3,18 @@
   <head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#162d42" name="theme-color"/><meta content="서울 성북구 정릉동 서울효치과. 자연치아 보존, 임플란트, 치아교정, 보철 및 예방 진료 정보를 안내합니다." name="description"/><title>홈 | 서울효치과</title><link href="assets/style.css" rel="stylesheet"/>
     <script defer="" src="assets/site.js">
     </script>
-  </head>
+  <style>
+#anniversary-popup[hidden],.anniversary-card[hidden]{display:none!important}
+#anniversary-popup{position:fixed;inset:0;z-index:10000;background:rgba(10,24,36,.65);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.anniversary-cards{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;max-width:1000px;margin:auto}
+.anniversary-card{width:min(440px,46vw);min-width:0;background:#fff;box-shadow:0 12px 45px #0005}
+.anniversary-card img{display:block;width:100%;height:auto;max-height:calc(100dvh - 85px);object-fit:contain;background:#fff}
+.anniversary-actions{display:flex;justify-content:space-between;background:#162d42;color:#fff}
+.anniversary-actions button{font:inherit;font-size:14px;color:#fff;background:transparent;border:0;padding:13px 16px;cursor:pointer}
+.anniversary-actions button:focus-visible{outline:2px solid #e5c795;outline-offset:-3px}
+@media(max-width:700px){.anniversary-cards{display:block;max-width:440px}.anniversary-card{width:100%}.anniversary-card:not([hidden])~.anniversary-card{display:none}.anniversary-card img{max-height:calc(100dvh - 90px)}}
+</style>
+</head>
   <body>
     <div class="utility">
       <div class="wrap"><span>SEOUL HYO DENTAL CLINIC · 정릉동 서울효치과</span><span>정확한 진단 · 충분한 설명 · 책임 있는 진료</span>
@@ -165,5 +176,13 @@
       <div class="foot-bottom">Copyright © 2026 서울효치과. All rights reserved.<br/>DESIGNED BY ARAMIRU</div>
     </div>
   </footer>
+<div id="anniversary-popup" role="dialog" aria-modal="true" aria-label="서울효치과 개원 10주년 이벤트" hidden>
+<div class="anniversary-cards">
+<article class="anniversary-card" data-banner="implant"><img data-src="assets/images/banner-implant-10th.png" alt="임플란트 특별할인 안내"/><div class="anniversary-actions"><button type="button" data-dismiss="forever">더 이상 보지 않기</button><button type="button" data-dismiss="close">닫기 ✕</button></div></article>
+<article class="anniversary-card" data-banner="ecobag"><img data-src="assets/images/banner-ecobag-10th.png" alt="10주년 기념품 증정 안내"/><div class="anniversary-actions"><button type="button" data-dismiss="forever">더 이상 보지 않기</button><button type="button" data-dismiss="close">닫기 ✕</button></div></article>
+</div></div>
+<script>
+(()=>{const popup=document.getElementById('anniversary-popup'),cards=[...popup.querySelectorAll('.anniversary-card')];const key=c=>'seoulhyo-10th-2026-'+c.dataset.banner;const previousOverflow=document.body.style.overflow;const refresh=()=>{popup.hidden=cards.every(c=>c.hidden);document.body.style.overflow=popup.hidden?previousOverflow:'hidden';if(!popup.hidden){const first=cards.find(c=>!c.hidden);first.querySelector('button').focus()}};cards.forEach(c=>{try{c.hidden=localStorage.getItem(key(c))==='1'}catch(e){}if(!c.hidden){const img=c.querySelector('img');img.src=img.dataset.src}c.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.dismiss==='forever'){try{localStorage.setItem(key(c),'1')}catch(e){}}c.hidden=true;refresh()}))});document.addEventListener('keydown',e=>{if(popup.hidden)return;if(e.key==='Escape'){cards.forEach(c=>c.hidden=true);refresh()}if(e.key==='Tab'){const buttons=[...popup.querySelectorAll('button')].filter(b=>b.getClientRects().length);if(!buttons.length)return;const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});refresh()})();
+</script>
 </body>
 </html>
